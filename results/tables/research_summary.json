@@ -1,0 +1,27 @@
+{
+  "timestamp": "2025-12-04T19:50:03.606830",
+  "best_model": "xgboost",
+  "metrics": {
+    "train_r2": 0.9989665183362608,
+    "test_r2": 0.8804663539070589,
+    "cv_r2_mean": 0.7932998034224601,
+    "cv_r2_std": 0.09831759093959298,
+    "test_mae": 0.017716344684649155,
+    "test_rmse": 0.026751436298799145
+  },
+  "hyperparameters": {
+    "random_state": 42
+  },
+  "features": [
+    "crystallinity_pct",
+    "Mw_kDa",
+    "pH",
+    "temperature_C",
+    "porosity_pct",
+    "LA_ratio",
+    "monomer_logP",
+    "monomer_tpsa",
+    "hydrophilicity_score",
+    "ester_density"
+  ]
+}
