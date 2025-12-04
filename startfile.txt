@@ -1,0 +1,1 @@
+cd "c:\THE FILE OF FILES\Programing files\Code files\bio_implants"; .\venv\Scripts\streamlit.exe run unified_pipeline.py --server.headless true --server.port 8502

@@ -68,11 +68,12 @@ model:
 degradation_model:
   # Exponential model: mass_loss = A * (1 - exp(-k * t))
   # log(k) = a0 + a1*hydrophilicity + a2*(1-crystallinity) + a3/Mw + a4*(T-37)/10 + a5*(7.4-pH)
+  # Note: Lower Mw = more end groups = faster hydrolysis, so a3/Mw with positive a3 means lower Mw -> higher k
   coefficients:
     a0: -4.5      # baseline log(k)
     a1: 0.8       # hydrophilicity effect
-    a2: 2.5       # amorphous fraction effect
-    a3: -50.0     # molecular weight effect (inverse)
+    a2: 2.5       # amorphous fraction effect  
+    a3: 50.0      # molecular weight effect (positive: lower Mw -> faster degradation)
     a4: 0.5       # temperature effect (Arrhenius-like)
     a5: 0.3       # pH effect (acid/base catalysis)
     

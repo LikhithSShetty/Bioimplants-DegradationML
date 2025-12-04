@@ -217,7 +217,7 @@ with tab1:
             status_text = st.empty()
             
             # Import here to show we're using the actual modules
-            from src.synthetic_data import generate_synthetic_dataset, POLYMER_PROPERTIES
+            from src.synthetic_data import generate_synthetic_dataset
             
             status_text.text("🔧 Initializing Latin Hypercube Sampler...")
             progress_bar.progress(10)
@@ -249,8 +249,18 @@ with tab1:
         st.success(f"✅ Generated {len(df)} samples successfully!")
         
         # Show data preview
-        st.markdown("### 📊 Data Preview")
-        st.dataframe(df.head(10), use_container_width=True)
+        st.markdown("### 📊 Data Preview (First 50 rows)")
+        st.dataframe(df.head(50), use_container_width=True)
+        
+        # Download button for full dataset
+        csv = df.to_csv(index=False).encode('utf-8')
+        st.download_button(
+            "📥 Download Full Dataset (CSV)",
+            csv,
+            "synthetic_polymer_data.csv",
+            "text/csv",
+            key='download-csv'
+        )
         
         # Show noise effect
         st.markdown("### 🎯 Noise Effect Demonstration")
@@ -284,7 +294,19 @@ with tab1:
         col3.metric("Polymers", df['polymer_type'].nunique())
         col4.metric("k Range", f"{df['k'].min():.3f} - {df['k'].max():.3f}")
         
-        st.dataframe(df.head(10), use_container_width=True)
+        # Show full dataframe with scrolling (display first 50 rows by default)
+        st.dataframe(df.head(50), use_container_width=True, height=400)
+        st.caption(f"Showing first 50 of {len(df)} samples. Download CSV for complete dataset.")
+        
+        # Add download button for full dataset
+        csv = df.to_csv(index=False).encode('utf-8')
+        st.download_button(
+            "📥 Download Full Dataset (CSV)",
+            csv,
+            "synthetic_polymer_data.csv",
+            "text/csv",
+            key='download-existing-csv'
+        )
 
 
 # ============================================================================
@@ -435,7 +457,7 @@ with tab2:
                     )
                     chart_placeholder.plotly_chart(fig, use_container_width=True)
                     
-                    time.sleep(0.1)  # Small delay for visualization
+                    time.sleep(0.05)  # Small delay for visualization (XGBoost is too fast!)
                 
                 st.session_state.model = model
                 

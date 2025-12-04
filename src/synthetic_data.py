@@ -196,6 +196,8 @@ def generate_single_sample(
     LA_ratio: Optional[float] = None,
     time_points: np.ndarray = None,
     add_noise: bool = True,
+    k_noise_std: float = 0.15,
+    measurement_noise_std: float = 0.02,
     seed: int = None
 ) -> Tuple[Dict, pd.DataFrame]:
     """
@@ -221,6 +223,10 @@ def generate_single_sample(
         Time points to evaluate. Default: 0-365 days.
     add_noise : bool
         Add realistic measurement noise.
+    k_noise_std : float
+        Standard deviation for parameter noise (log-normal on k). Default 0.15.
+    measurement_noise_std : float
+        Standard deviation for measurement noise. Default 0.02.
     seed : int, optional
         Random seed for reproducibility.
         
@@ -261,8 +267,7 @@ def generate_single_sample(
     
     # Add parameter noise for realism
     if add_noise:
-        k_noise = config.degradation_model['noise']['k_std']
-        k *= np.exp(np.random.normal(0, k_noise))
+        k *= np.exp(np.random.normal(0, k_noise_std))
         k = np.clip(k, 1e-6, 1.0)
     
     # Generate curve
@@ -270,8 +275,7 @@ def generate_single_sample(
     
     # Add measurement noise
     if add_noise:
-        meas_noise = config.degradation_model['noise']['measurement_std']
-        noise = np.random.normal(0, meas_noise, len(time_points))
+        noise = np.random.normal(0, measurement_noise_std, len(time_points))
         mass_loss = np.clip(mass_loss + noise, 0, 1)
     
     # Metadata
@@ -302,7 +306,9 @@ def generate_single_sample(
 def generate_synthetic_dataset(
     n_samples: int = 1000,
     seed: int = 42,
-    include_time_series: bool = False
+    include_time_series: bool = False,
+    noise_level: float = 0.15,
+    measurement_noise: float = 0.02
 ) -> pd.DataFrame:
     """
     Generate complete synthetic dataset using Latin Hypercube Sampling.
@@ -315,6 +321,10 @@ def generate_synthetic_dataset(
         Random seed for reproducibility.
     include_time_series : bool
         If True, return time-series format. If False, return parametric format.
+    noise_level : float
+        Standard deviation for parameter noise (log-normal on k). Default 0.15 (15%).
+    measurement_noise : float
+        Standard deviation for measurement noise. Default 0.02 (2%).
         
     Returns
     -------
@@ -366,6 +376,8 @@ def generate_synthetic_dataset(
             LA_ratio=la_val,
             time_points=time_points,
             add_noise=True,
+            k_noise_std=noise_level,
+            measurement_noise_std=measurement_noise,
             seed=seed + i
         )
         
