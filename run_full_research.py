@@ -1,21 +1,30 @@
 """
-================================================================================
-COMPREHENSIVE RESEARCH PIPELINE
-Bio-degradable Polymer Implant Degradation Prediction
-================================================================================
+Comprehensive Research Pipeline - Biodegradable Polymer Degradation Prediction
+===============================================================================
 
-This script performs a complete ML research workflow:
-1. Data Generation (Synthetic dataset)
-2. Exploratory Data Analysis (EDA)
-3. Train/Test/Validation Split
-4. Model Training (Multiple models: XGBoost, LightGBM, RandomForest, Ridge)
-5. Hyperparameter Tuning with Cross-Validation
-6. Model Comparison
-7. Feature Importance Analysis (SHAP)
-8. Error Analysis
-9. Results Export (Tables + Figures)
+Complete ML research workflow for predicting degradation kinetics of
+biodegradable polyesters (PLA, PLGA, PCL, PGA).
 
-Author: Research Pipeline
+Pipeline Steps:
+    1. Data Generation - Synthetic dataset with Latin Hypercube Sampling
+    2. Exploratory Data Analysis (EDA)
+    3. Train/Test/Validation Split
+    4. Model Training - XGBoost, LightGBM, RandomForest, Ridge
+    5. Hyperparameter Tuning with Optuna + Cross-Validation
+    6. Model Comparison
+    7. Feature Importance Analysis (SHAP)
+    8. Error Analysis
+    9. Results Export (Figures + Tables)
+
+Usage:
+    python run_full_research.py
+
+Outputs:
+    - results/figures/  : Publication-ready plots
+    - results/tables/   : CSV and JSON result files
+    - models/final/     : Trained model artifacts
+
+Author: Likhith S
 Date: December 2025
 """
 

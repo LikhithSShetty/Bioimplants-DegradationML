@@ -1,14 +1,21 @@
 """
-UNIFIED ML PIPELINE - Bio-Implants Polymer Degradation
-=======================================================
-A single Streamlit app that takes you through the ENTIRE ML pipeline:
+Unified ML Pipeline - Bio-Implants Polymer Degradation Prediction
+==================================================================
 
-    📊 Step 1: DATA GENERATION    - Generate synthetic data with noise controls
-    🎯 Step 2: MODEL TRAINING     - Train models with visible epochs/progress
-    🧪 Step 3: MODEL TESTING      - Test under different conditions, view metrics
-    🔮 Step 4: PREDICTION & XAI   - Make predictions with SHAP explanations
+Interactive Streamlit application for the complete machine learning workflow
+to predict degradation rates of biodegradable polymer implants.
 
-Run with: streamlit run unified_pipeline.py
+Pipeline Steps:
+    1. DATA GENERATION    - Generate synthetic data with noise controls
+    2. MODEL TRAINING     - Train XGBoost/LightGBM with real-time progress
+    3. MODEL TESTING      - Evaluate under different conditions
+    4. PREDICTION & XAI   - Make predictions with SHAP explanations
+
+Usage:
+    streamlit run unified_pipeline.py
+
+Author: Likhith S
+Version: 1.0.0
 """
 
 import streamlit as st

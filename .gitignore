@@ -39,6 +39,7 @@ env/
 # OS
 .DS_Store
 Thumbs.db
+Grock explination.md
 
 # Logs
 logs/*.log
